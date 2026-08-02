@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/"
+title = "Tap Counter"
+description = "An offline Android tap counter with a premium dark interface, animated tap feedback, vibration controls, and persistent session history."
+version = "1.0.0"
+id = "artifacts/tap-counter"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 23877
+
+[services.development]
+run = "pnpm --filter @workspace/tap-counter run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tap-counter", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/tap-counter", "run", "serve" ]
+
+[services.env]
+PORT = "23877"
+BASE_PATH = "/"
