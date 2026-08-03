@@ -108,6 +108,73 @@ function Menu({
   );
 }
 
+function ResetConfirmationDialog({
+  visible,
+  colors,
+  onCancel,
+  onConfirm,
+}: {
+  visible: boolean;
+  colors: AppColors;
+  onCancel: () => void;
+  onConfirm: () => void;
+}) {
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onCancel}
+    >
+      <View style={styles.resetDialogOverlay}>
+        <View
+          style={[
+            styles.resetDialogCard,
+            { backgroundColor: colors.card, borderColor: colors.border },
+          ]}
+        >
+          <Text style={[styles.resetDialogTitle, { color: colors.foreground }]}>
+            Reset Counter
+          </Text>
+          <Text style={[styles.resetDialogMessage, { color: colors.mutedForeground }]}>
+            Are you sure you want to reset the tap count?
+          </Text>
+          <View style={styles.resetDialogActions}>
+            <Pressable
+              accessibilityLabel="Cancel reset"
+              testID="button-cancel-reset"
+              onPress={onCancel}
+              style={({ pressed }) => [
+                styles.resetDialogButton,
+                { backgroundColor: colors.secondary },
+                pressed && styles.pressed,
+              ]}
+            >
+              <Text style={[styles.resetDialogCancelText, { color: colors.foreground }]}>
+                Cancel
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityLabel="Confirm reset"
+              testID="button-confirm-reset"
+              onPress={onConfirm}
+              style={({ pressed }) => [
+                styles.resetDialogButton,
+                { backgroundColor: colors.accent },
+                pressed && styles.pressed,
+              ]}
+            >
+              <Text style={[styles.resetDialogConfirmText, { color: colors.accentForeground }]}>
+                Reset
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
 function Sheet({
   visible,
   title,
@@ -407,6 +474,7 @@ function CounterScreen() {
   const [locked, setLocked] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
   const [openModal, setOpenModal] = useState<ModalName>(null);
+  const [resetDialogVisible, setResetDialogVisible] = useState(false);
   const scale = useRef(new Animated.Value(1)).current;
   const ripple = useRef(new Animated.Value(0)).current;
   const previousCount = useRef(count);
@@ -444,7 +512,12 @@ function CounterScreen() {
   };
 
   const handleReset = () => {
+    setResetDialogVisible(true);
+  };
+
+  const confirmReset = () => {
     resetCounter();
+    setResetDialogVisible(false);
   };
 
   const rippleOpacity = ripple.interpolate({
@@ -542,6 +615,12 @@ function CounterScreen() {
         </View>
       </View>
 
+      <ResetConfirmationDialog
+        visible={resetDialogVisible}
+        colors={colors}
+        onCancel={() => setResetDialogVisible(false)}
+        onConfirm={confirmReset}
+      />
       {menuVisible && (
         <Menu
           colors={colors}
@@ -597,6 +676,55 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   topBarRight: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  resetDialogOverlay: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+  },
+  resetDialogCard: {
+    width: '100%',
+    maxWidth: 360,
+    borderRadius: 22,
+    borderWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: 22,
+    paddingTop: 24,
+    paddingBottom: 18,
+  },
+  resetDialogTitle: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 21,
+    letterSpacing: -0.3,
+  },
+  resetDialogMessage: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 15,
+    lineHeight: 22,
+    marginTop: 10,
+  },
+  resetDialogActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: 10,
+    marginTop: 24,
+  },
+  resetDialogButton: {
+    minWidth: 92,
+    height: 44,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+  },
+  resetDialogCancelText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 14,
+  },
+  resetDialogConfirmText: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 14,
+  },
   iconButton: {
     width: 46,
     height: 46,
