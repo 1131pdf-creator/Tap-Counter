@@ -29,8 +29,6 @@ type TapCounterContextValue = {
   isHydrated: boolean;
   increment: () => void;
   resetCounter: () => void;
-  deleteHistoryItem: (id: string) => void;
-  clearHistory: () => void;
   setVibrationEnabled: (enabled: boolean) => void;
   setAnimationEnabled: (enabled: boolean) => void;
   setDarkMode: (enabled: boolean) => void;
@@ -123,14 +121,6 @@ export function TapCounterProvider({ children }: { children: ReactNode }) {
     setCount(0);
   }, [count]);
 
-  const deleteHistoryItem = useCallback((id: string) => {
-    setHistory((items) => items.filter((item) => item.id !== id));
-  }, []);
-
-  const clearHistory = useCallback(() => {
-    setHistory([]);
-  }, []);
-
   const value = useMemo(
     () => ({
       count,
@@ -139,8 +129,6 @@ export function TapCounterProvider({ children }: { children: ReactNode }) {
       isHydrated,
       increment,
       resetCounter,
-      deleteHistoryItem,
-      clearHistory,
       setVibrationEnabled: (enabled: boolean) =>
         setSettings((current) => ({ ...current, vibrationEnabled: enabled })),
       setAnimationEnabled: (enabled: boolean) =>
@@ -155,8 +143,6 @@ export function TapCounterProvider({ children }: { children: ReactNode }) {
       isHydrated,
       increment,
       resetCounter,
-      deleteHistoryItem,
-      clearHistory,
     ],
   );
 

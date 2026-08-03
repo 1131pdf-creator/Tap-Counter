@@ -225,16 +225,8 @@ function HistorySheet({
   colors: AppColors;
   onClose: () => void;
 }) {
-  const { history, deleteHistoryItem, clearHistory } = useTapCounter();
+  const { history } = useTapCounter();
   const insets = useSafeAreaInsets();
-
-  const clearAll = () => {
-    if (history.length === 0) return;
-    Alert.alert('Clear history?', 'All saved sessions will be removed.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Clear all', style: 'destructive', onPress: clearHistory },
-    ]);
-  };
 
   const renderItem = ({ item }: { item: HistoryItem }) => (
     <View
@@ -258,22 +250,6 @@ function HistorySheet({
           {item.date}  ·  {item.time}
         </Text>
       </View>
-      <Pressable
-        accessibilityLabel={`Delete session from ${item.date}`}
-        onPress={() =>
-          Alert.alert('Delete session?', 'This saved session will be removed.', [
-            { text: 'Cancel', style: 'cancel' },
-            {
-              text: 'Delete',
-              style: 'destructive',
-              onPress: () => deleteHistoryItem(item.id),
-            },
-          ])
-        }
-        style={({ pressed }) => [styles.deleteButton, pressed && styles.pressed]}
-      >
-        <Feather name="trash-2" size={17} color={colors.mutedForeground} />
-      </Pressable>
     </View>
   );
 
@@ -289,17 +265,6 @@ function HistorySheet({
               Every tap, remembered.
             </Text>
           </View>
-          {history.length > 0 && (
-            <Pressable
-              accessibilityLabel="Clear all history"
-              onPress={clearAll}
-              style={({ pressed }) => [pressed && styles.pressed]}
-            >
-              <Text style={[styles.clearText, { color: colors.destructive }]}>
-                Clear all
-              </Text>
-            </Pressable>
-          )}
         </View>
         <FlatList
           data={history}
@@ -825,7 +790,6 @@ const styles = StyleSheet.create({
   },
   eyebrow: { fontFamily: 'Inter_600SemiBold', fontSize: 10, letterSpacing: 2 },
   sectionHeading: { fontFamily: 'Inter_700Bold', fontSize: 25, letterSpacing: -0.6, marginTop: 7 },
-  clearText: { fontFamily: 'Inter_600SemiBold', fontSize: 13, paddingBottom: 2 },
   historyList: { gap: 10 },
   historyRow: {
     minHeight: 76,
@@ -846,7 +810,6 @@ const styles = StyleSheet.create({
   historyDetails: { flex: 1, marginLeft: 12 },
   historyCount: { fontFamily: 'Inter_600SemiBold', fontSize: 15 },
   historyMeta: { fontFamily: 'Inter_400Regular', fontSize: 12, marginTop: 5 },
-  deleteButton: { padding: 12 },
   emptyState: { alignItems: 'center', paddingTop: 80, paddingHorizontal: 30 },
   emptyIcon: {
     width: 64,
