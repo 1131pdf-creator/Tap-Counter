@@ -444,17 +444,7 @@ function CounterScreen() {
   };
 
   const handleReset = () => {
-    if (count === 0) return;
-    Alert.alert('Reset counter?', 'This session will be saved to your history.', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Reset',
-        style: 'destructive',
-        onPress: () => {
-          resetCounter();
-        },
-      },
-    ]);
+    resetCounter();
   };
 
   const rippleOpacity = ripple.interpolate({
@@ -523,7 +513,10 @@ function CounterScreen() {
           </Text>
         </View>
       </Pressable>
-      <View style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
+      <View
+        pointerEvents="box-none"
+        style={[styles.topBar, { paddingTop: insets.top + 8 }]}
+      >
         <IconButton
           icon="rotate-ccw"
           label="Reset"
@@ -596,8 +589,8 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    zIndex: 2,
-    elevation: 2,
+    zIndex: 20,
+    elevation: 20,
     paddingHorizontal: 18,
     flexDirection: 'row',
     justifyContent: 'space-between',

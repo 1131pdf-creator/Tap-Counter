@@ -1,0 +1,1 @@
+- [Tap control layering](tap-control-layering.md) — Full-screen tap surfaces must sit below an explicitly elevated control layer so header buttons receive touches reliably.
