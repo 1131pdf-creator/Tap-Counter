@@ -108,22 +108,20 @@ export function TapCounterProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const resetCounter = useCallback(() => {
-    setCount((current) => {
-      if (current > 0) {
-        const now = new Date();
-        setHistory((items) => [
-          {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-            count: current,
-            date: formatDate(now),
-            time: formatTime(now),
-          },
-          ...items,
-        ]);
-      }
-      return 0;
-    });
-  }, []);
+    if (count > 0) {
+      const now = new Date();
+      setHistory((items) => [
+        {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          count,
+          date: formatDate(now),
+          time: formatTime(now),
+        },
+        ...items,
+      ]);
+    }
+    setCount(0);
+  }, [count]);
 
   const deleteHistoryItem = useCallback((id: string) => {
     setHistory((items) => items.filter((item) => item.id !== id));

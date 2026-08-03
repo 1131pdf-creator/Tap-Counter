@@ -472,32 +472,6 @@ function CounterScreen() {
         onPress={handleTap}
         style={styles.tapArea}
       >
-        <View style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
-          <IconButton
-            icon="rotate-ccw"
-            label="Reset"
-            onPress={handleReset}
-            colors={colors}
-          />
-          <View style={styles.topBarRight}>
-            <IconButton
-              icon={locked ? 'lock' : 'unlock'}
-              label={locked ? 'Unlock' : 'Lock'}
-              onPress={() => setLocked((value) => !value)}
-              colors={colors}
-              active={locked}
-            />
-            <Pressable
-              accessibilityLabel="Open menu"
-              testID="button-open-menu"
-              onPress={() => setMenuVisible(true)}
-              style={({ pressed }) => [styles.moreButton, pressed && styles.pressed]}
-            >
-              <Feather name="more-vertical" size={23} color={colors.foreground} />
-            </Pressable>
-          </View>
-        </View>
-
         <View pointerEvents="none" style={styles.counterWrap}>
           <Animated.View
             style={[
@@ -536,6 +510,31 @@ function CounterScreen() {
           </Text>
         </View>
       </Pressable>
+      <View style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
+        <IconButton
+          icon="rotate-ccw"
+          label="Reset"
+          onPress={handleReset}
+          colors={colors}
+        />
+        <View style={styles.topBarRight}>
+          <IconButton
+            icon={locked ? 'lock' : 'unlock'}
+            label={locked ? 'Unlock' : 'Lock'}
+            onPress={() => setLocked((value) => !value)}
+            colors={colors}
+            active={locked}
+          />
+          <Pressable
+            accessibilityLabel="Open menu"
+            testID="button-open-menu"
+            onPress={() => setMenuVisible(true)}
+            style={({ pressed }) => [styles.moreButton, pressed && styles.pressed]}
+          >
+            <Feather name="more-vertical" size={23} color={colors.foreground} />
+          </Pressable>
+        </View>
+      </View>
 
       {menuVisible && (
         <Menu
@@ -575,6 +574,12 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   tapArea: { flex: 1, justifyContent: 'space-between' },
   topBar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 2,
+    elevation: 2,
     paddingHorizontal: 18,
     flexDirection: 'row',
     justifyContent: 'space-between',
