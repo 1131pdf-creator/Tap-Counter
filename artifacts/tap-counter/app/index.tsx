@@ -447,7 +447,13 @@ function CounterScreen() {
     if (count === 0) return;
     Alert.alert('Reset counter?', 'This session will be saved to your history.', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Reset', style: 'destructive', onPress: resetCounter },
+      {
+        text: 'Reset',
+        style: 'destructive',
+        onPress: () => {
+          resetCounter();
+        },
+      },
     ]);
   };
 
@@ -472,34 +478,41 @@ function CounterScreen() {
         onPress={handleTap}
         style={styles.tapArea}
       >
-        <View pointerEvents="none" style={styles.counterWrap}>
-          <Animated.View
-            style={[
-              styles.ripple,
-              {
-                borderColor: colors.accent,
-                opacity: rippleOpacity,
-                transform: [{ scale: rippleScale }],
-              },
-            ]}
-          />
-          <Text style={[styles.counterLabel, { color: colors.mutedForeground }]}>
-            {locked ? 'COUNTER LOCKED' : 'TOTAL TAPS'}
-          </Text>
-          <Animated.Text
-            accessibilityLabel={`${count} taps`}
-            style={[
-              styles.counter,
-              { color: colors.foreground, transform: [{ scale }] },
-            ]}
-          >
-            {count.toLocaleString()}
-          </Animated.Text>
-          <View style={styles.tapHint}>
-            <View style={[styles.tapDot, { backgroundColor: locked ? colors.muted : colors.accent }]} />
-            <Text style={[styles.tapHintText, { color: colors.mutedForeground }]}>
-              {locked ? 'Unlock to continue' : 'Tap anywhere'}
+        <View pointerEvents="none" style={styles.counterStage}>
+          <View style={styles.counterWrap}>
+            <Animated.View
+              style={[
+                styles.ripple,
+                {
+                  borderColor: colors.accent,
+                  opacity: rippleOpacity,
+                  transform: [{ scale: rippleScale }],
+                },
+              ]}
+            />
+            <Text style={[styles.counterLabel, { color: colors.mutedForeground }]}>
+              {locked ? 'COUNTER LOCKED' : 'TOTAL TAPS'}
             </Text>
+            <Animated.Text
+              accessibilityLabel={`${count} taps`}
+              style={[
+                styles.counter,
+                { color: colors.foreground, transform: [{ scale }] },
+              ]}
+            >
+              {count.toLocaleString()}
+            </Animated.Text>
+            <View style={styles.tapHint}>
+              <View
+                style={[
+                  styles.tapDot,
+                  { backgroundColor: locked ? colors.muted : colors.accent },
+                ]}
+              />
+              <Text style={[styles.tapHintText, { color: colors.mutedForeground }]}>
+                {locked ? 'Unlock to continue' : 'Tap anywhere'}
+              </Text>
+            </View>
           </View>
         </View>
 
@@ -571,8 +584,13 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1 },
-  tapArea: { flex: 1, justifyContent: 'space-between' },
+  root: { flex: 1, position: 'relative' },
+  tapArea: { ...StyleSheet.absoluteFillObject },
+  counterStage: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   topBar: {
     position: 'absolute',
     top: 0,
@@ -627,7 +645,14 @@ const styles = StyleSheet.create({
   tapHint: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 20 },
   tapDot: { width: 6, height: 6, borderRadius: 3 },
   tapHintText: { fontFamily: 'Inter_500Medium', fontSize: 14 },
-  bottomHint: { alignItems: 'center', gap: 11 },
+  bottomHint: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    gap: 11,
+  },
   bottomLine: { width: 28, height: 2, borderRadius: 2 },
   sessionHint: {
     fontFamily: 'Inter_600SemiBold',
